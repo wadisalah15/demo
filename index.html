@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ذكرى التتويج | صفحة العميل</title>
+
+  <style>
+    :root{
+      --bg:#070A12;
+      --card: rgba(255,255,255,.07);
+      --border: rgba(255,255,255,.14);
+      --text:#F3F6FF;
+      --muted: rgba(243,246,255,.78);
+      --accent:#7C5CFF;
+      --accent2:#00D1FF;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial;
+      background:
+        radial-gradient(900px 600px at 85% -10%, rgba(124,92,255,.45), transparent 60%),
+        radial-gradient(700px 500px at 15% 0%, rgba(0,209,255,.28), transparent 55%),
+        radial-gradient(900px 700px at 50% 120%, rgba(255,255,255,.06), transparent 55%),
+        var(--bg);
+      min-height:100vh;
+    }
+    .wrap{max-width:1050px; margin:0 auto; padding:22px;}
+    .hero{
+      border-radius: var(--radius);
+      border:1px solid var(--border);
+      background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(0,209,255,.10));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(600px 240px at 80% 0%, rgba(255,255,255,.14), transparent 65%),
+        radial-gradient(500px 300px at 20% 20%, rgba(255,255,255,.10), transparent 55%);
+      pointer-events:none;
+    }
+    header{
+      position:relative;
+      padding:22px 22px 10px;
+      display:flex; gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .badge{
+      font-size:12px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(10px);
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    h1{margin:0; font-size:24px;}
+    .sub{margin-top:10px; color:var(--muted); line-height:1.9; max-width: 70ch;}
+    .date{
+      margin-top:8px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius: 12px;
+      background: rgba(0,0,0,.20);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+    }
+    .date strong{color:var(--text)}
+    .content{position:relative; padding: 0 22px 22px;}
+
+    .section-title{
+      margin: 18px 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(124,92,255,.12);
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .tile{
+      grid-column: span 4;
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+      cursor: zoom-in;
+      position:relative;
+    }
+    .tile img{
+      width:100%;
+      height: 240px;
+      object-fit: cover;
+      display:block;
+      transform: scale(1.02);
+      transition: transform .35s ease;
+      filter: contrast(1.05) saturate(1.1);
+    }
+    .tile:hover img{ transform: scale(1.08); }
+    .tile:after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.35));
+      pointer-events:none;
+    }
+
+    .memory{
+      margin-top: 12px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      padding: 16px;
+      line-height: 1.95;
+      color: var(--muted);
+    }
+    .memory strong{ color: var(--text); }
+
+    .quote{
+      margin-top: 12px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      border:1px dashed rgba(255,255,255,.22);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+    }
+    .quote b{ color: var(--text); }
+
+    /* Video card (no embed) */
+    .video-card{
+      margin-top: 12px;
+      border-radius: 20px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+      display:block;
+      text-decoration:none;
+      color: inherit;
+      position:relative;
+    }
+    .video-card img{
+      width:100%;
+      height: 460px;
+      object-fit: cover;
+      object-position: center 30% ;
+      display:block;
+      filter: contrast(1.02) saturate(1.05);
+    }
+    .video-overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.55));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+    }
+    .play{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.35);
+      font-weight: 600;
+    }
+    .play span{
+      width: 34px; height:34px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:999px;
+      background: rgba(124,92,255,.35);
+      border:1px solid rgba(124,92,255,.55);
+    }
+
+    footer{
+      margin-top: 14px;
+      padding: 12px 2px;
+      color: rgba(243,246,255,.55);
+      font-size: 12px;
+      text-align:center;
+    }
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed; inset:0;
+      display:none;
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(8px);
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:9999;
+    }
+    .lightbox.open{ display:flex; }
+    .lightbox img{
+      max-width:min(1100px, 96vw);
+      max-height: 86vh;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 25px 80px rgba(0,0,0,.6);
+    }
+    .close{
+      position:absolute; top:14px; left:14px;
+      padding:10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      cursor:pointer;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px){
+      .tile{ grid-column: span 12; }
+      .tile img{ height: 280px; }
+      .video-card img{ height: 260px; }
+      header{ padding:18px 18px 8px; }
+      .content{ padding:0 18px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <header>
+        <div>
+          <h1>ذكرى فوز ميسي بكأس العالم 🏆</h1>
+          <div class="sub">
+            صفحة عميل (عينة) داخل موقع واحد .
+            <div class="date">التاريخ: <strong>18/12/2022</strong></div>
+          </div>
+        </div>
+        <div class="badge">صفحة العميل (Demo)</div>
+      </header>
+
+      <div class="content">
+        <div class="section-title"><span class="dot"></span> صور النهاية والتتويج</div>
+
+        <div class="gallery">
+          <div class="tile"><img src="assets\messi1.jpeg" /></div>
+          <div class="tile"><img src="assets\messi2.jpeg" /></div>
+          <div class="tile"><img src="assets\messi3.jpeg" /></div>
+        </div>
+
+        <div class="section-title"><span class="dot"></span> الذكرى</div>
+        <div class="memory">
+          أجمل لحظة كروية… تتويج ليونيل ميسي ورفع كأس العالم مع الأرجنتين.
+          <br />
+          يوم <strong>18/12/2022</strong> — لحظة تاريخية ما بتتكرر.
+        </div>
+
+        <div class="section-title"><span class="dot"></span> الفيديو (يفتح على يوتيوب عند الضغط)</div>
+
+        <!-- غيّر رابط الفيديو هنا -->
+        <a class="video-card" href="https://youtu.be/z07pjKpLfyU?si=QDwtc-NjbgWuQAIB" target="_blank" rel="noopener">
+          <img alt="مشاهدة الفيديو على YouTube" src="assets\messi4.jpeg" />
+          <div class="video-overlay">
+            <div class="play">
+              <span>▶</span>
+              مشاهدة لحظة رفع الكأس على YouTube
+            </div>
+          </div>
+        </a>
+
+        <div class="quote">
+          <b>تعليق الذكرى (نص):</b><br />
+          "شيل شيل شيل يا طويل العمر شيل" 🎙️
+        </div>
+
+        <footer>
+          *هذه نسخة عينة. لاحقًا نفس الصفحة ستقرأ بيانات العميل تلقائيًا حسب (ID) من الرابط.
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="close" id="closeBtn">إغلاق ✕</button>
+    <img id="lightImg" alt="صورة مكبرة" />
+  </div>
+
+  <script>
+    const lb = document.getElementById("lightbox");
+    const imgEl = document.getElementById("lightImg");
+    const closeBtn = document.getElementById("closeBtn");
+
+    document.querySelectorAll(".tile img").forEach(img => {
+      img.addEventListener("click", () => {
+        const full = img.getAttribute("data-full") || img.src;
+        imgEl.src = full;
+        lb.classList.add("open");
+        lb.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeLightbox(){
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+      imgEl.src = "";
+    }
+
+    closeBtn.addEventListener("click", closeLightbox);
+    lb.addEventListener("click", (e) => { if(e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeLightbox(); });
+  </script>
+</body>
+</html>
